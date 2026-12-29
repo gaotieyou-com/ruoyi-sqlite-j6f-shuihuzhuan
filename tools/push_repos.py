@@ -7,13 +7,17 @@
     python tools/push_repos.py -m "提交说明"        # 指定提交说明
     python tools/push_repos.py --push-only          # 不新建提交，仅推送当前分支
 
-说明：
-- 远程 origin  = https://gitee.com/autumn-23/ruoyi-sqlite-j6f-shuihuzhuan.git
-- 远程 github  = https://github.com/gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git
-- 统一使用 master 分支。
-- 凭据由 Git Credential Manager（Windows 凭据管理器）自动提供，脚本不保存明文密码。
-- 本机 github.com 存在 DNS 污染导致直连 HTTPS 超时/重置时，脚本自动探测可用 GitHub IP，
-  在推送期间临时写入 hosts（推送完成或异常时均在 finally 中恢复原 hosts 并刷新 DNS 缓存）。
+远程与认证说明：
+- 远程 origin：
+  - fetch/push 均为 https://gitee.com/autumn-23/ruoyi-sqlite-j6f-shuihuzhuan.git
+  - 凭据由 Git Credential Manager（Windows 凭据管理器）自动提供
+- 远程 github：
+  - fetch：https://github.com/gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git
+  - push  ：git@github-shuihu:gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git
+  - 说明：本机访问 github.com 的 HTTPS 存在 DNS 污染与连接重置，因此 push 走 SSH 22 端口。
+    使用仓库级 Deploy Key（写权限，仅授权本仓库），专用私钥位于
+    C:\\Users\\86187\\.ssh\\shuihu_deploy_ed25519，SSH 别名配置在 C:\\Users\\86187\\.ssh\\config 的
+    `Host github-shuihu` 段（不影响本机其它 GitHub 仓库）。这样以后直接 `git push github` 也走 SSH。
 """
 import argparse
 import datetime
@@ -23,22 +27,21 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GITEE_URL = "https://gitee.com/autumn-23/ruoyi-sqlite-j6f-shuihuzhuan.git"
-GITHUB_URL = "https://github.com/gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git"
+GITHUB_HTTPS_URL = "https://github.com/gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git"
+GITHUB_SSH_PUSH_URL = "git@github-shuihu:gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git"
 BRANCH = "master"
-HOSTS_PATH = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "drivers", "etc", "hosts")
-CANDIDATE_GH_IPS = [
-    "140.82.113.3",
-    "140.82.112.3",
-    "140.82.114.3",
-    "140.82.116.3",
-    "140.82.121.3",
-    "140.82.113.4",
-    "140.82.112.4",
-    "20.27.177.113",
-    "20.205.243.166",
-]
+SSH_EXE = r"C:\Windows\System32\OpenSSH\ssh.exe"
+SSH_KEY = r"C:\Users\86187\.ssh\shuihu_deploy_ed25519"
 
-GIT_ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+
+def get_git_env():
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    # 指定专用私钥与 BatchMode，防止非交互环境弹出密码提示卡死
+    env["GIT_SSH_COMMAND"] = '"%s" -i "%s" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10' % (SSH_EXE, SSH_KEY)
+    return env
+
+
+GIT_ENV = get_git_env()
 
 
 def run(cmd, check=True, cwd=ROOT):
@@ -51,68 +54,25 @@ def run(cmd, check=True, cwd=ROOT):
     if err:
         print(err, flush=True)
     if check and p.returncode != 0:
-        raise RuntimeError("命令执行失败 (exit=%s): %s" % (p.returncode, " ".join(cmd)))
+        raise RuntimeError("命令执行失败 (exit=%s): %s\n%s" % (p.returncode, " ".join(cmd), err))
     return p.returncode, out, err
 
 
 def ensure_remotes():
     code, out, _ = run(["git", "remote", "get-url", "origin"], check=False)
-    if code != 0 or out != GITEE_URL:
+    if code != 0 or out.strip() != GITEE_URL:
         run(["git", "remote", "remove", "origin"], check=False)
         run(["git", "remote", "add", "origin", GITEE_URL])
+
     code, out, _ = run(["git", "remote", "get-url", "github"], check=False)
-    if code != 0 or out != GITHUB_URL:
+    if code != 0 or out.strip() != GITHUB_HTTPS_URL:
         run(["git", "remote", "remove", "github"], check=False)
-        run(["git", "remote", "add", "github", GITHUB_URL])
+        run(["git", "remote", "add", "github", GITHUB_HTTPS_URL])
+    # 保持 fetch 地址为官方 https，push 走稳定的 SSH 别名通道
+    run(["git", "remote", "set-url", "--push", "github", GITHUB_SSH_PUSH_URL])
 
-
-def find_working_github_ip():
-    # 先用默认解析试一次（若本机代理/VPN 已开或 DNS 正常，直接返回 None 表示无需改 hosts）
-    code, out, _ = run(["curl.exe", "-sS", "-I", "-o", "NUL", "-w", "%{http_code}", "--connect-timeout", "4", "--max-time", "6", "https://github.com/"], check=False)
-    if code == 0 and out.strip() in ("200", "301", "302"):
-        return None
-    for ip in CANDIDATE_GH_IPS:
-        code, out, _ = run([
-            "curl.exe", "-sS", "-I", "-o", "NUL", "-w", "%{http_code}",
-            "--connect-timeout", "4", "--max-time", "6",
-            "--resolve", "github.com:443:" + ip, "https://github.com/"
-        ], check=False)
-        if code == 0 and out.strip() in ("200", "301", "302"):
-            print("[GitHub] 选定可用 IP:", ip, flush=True)
-            return ip
-    raise RuntimeError("未找到可直连的 github.com IP，请开启代理/VPN 后重试推送")
-
-
-def push_github_with_dns_fix():
-    ip = find_working_github_ip()
-    if not ip:
-        run(["git", "push", "github", BRANCH + ":" + BRANCH])
-        return
-
-    with open(HOSTS_PATH, "rb") as f:
-        original = f.read()
-    # 若已有 github.com 条目，为安全起见先恢复原 hosts，追加干净条目由 git 优先读取；
-    # hosts 中同一域名多条记录时 Windows 解析器取第一条，因此需先去掉已有 github.com 行。
-    lines = original.decode("utf-8", "ignore").splitlines()
-    kept = []
-    for line in lines:
-        stripped = line.strip()
-        if not stripped.startswith("#") and stripped.split() and len(stripped.split()) >= 2:
-            if stripped.split()[1].lower() == "github.com":
-                continue
-        kept.append(line)
-    modified = ("\r\n".join(kept).rstrip("\r\n") + "\r\n" + ip + " github.com # __temp_github_push__\r\n").encode("utf-8")
-    try:
-        with open(HOSTS_PATH, "wb") as f:
-            f.write(modified)
-        run(["ipconfig", "/flushdns"], check=False)
-        run(["git", "ls-remote", "github"], check=True)
-        run(["git", "push", "github", BRANCH + ":" + BRANCH])
-    finally:
-        with open(HOSTS_PATH, "wb") as f:
-            f.write(original)
-        run(["ipconfig", "/flushdns"], check=False)
-        print("[GitHub] hosts 已恢复原样并刷新 DNS 缓存", flush=True)
+    if not os.path.isfile(SSH_KEY):
+        raise RuntimeError("缺少 GitHub 推送专用 SSH 私钥: " + SSH_KEY)
 
 
 def main():
@@ -143,12 +103,12 @@ def main():
         raise RuntimeError("检测到嵌套后台仓库文件被纳入跟踪，已终止推送")
 
     run(["git", "push", "origin", BRANCH + ":" + BRANCH])
-    push_github_with_dns_fix()
+    run(["git", "push", "github", BRANCH + ":" + BRANCH])
 
     _, head, _ = run(["git", "rev-parse", "HEAD"])
     print("\n[完成] 双仓库推送成功！分支 master，提交：%s" % head.strip(), flush=True)
-    print("  Gitee : " + GITEE_URL.replace(".git", ""))
-    print("  GitHub: " + GITHUB_URL.replace(".git", ""))
+    print("  Gitee : https://gitee.com/autumn-23/ruoyi-sqlite-j6f-shuihuzhuan")
+    print("  GitHub: https://github.com/gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan")
 
 
 if __name__ == "__main__":

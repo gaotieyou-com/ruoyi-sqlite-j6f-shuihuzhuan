@@ -21,5 +21,9 @@
 
 ## 注意事项
 - `ruoyi-sqlite-j6f-plus/` 是嵌套在目录内的**另一个独立后台 Git 仓库**，已在 `.gitignore` 中排除，绝不会被带进本小程序仓库；`project.private.config.json`（微信私有配置）同样忽略不上传。
-- 推送凭据使用 Windows 凭据管理器中已保存的 Gitee / GitHub（`gaotieyou-com`）凭据，本地脚本不记录明文密码。
-- 本机直连 GitHub 时 `github.com` 会被 DNS 污染解析到异常 IP（如 `20.6.7.17`）导致 HTTPS 超时/重置。推送脚本会自动探测当前可用的 GitHub IP，仅在推送期间临时写入系统 hosts 并在结束（无论成功失败）后恢复原 hosts、刷新 DNS 缓存，不会留下过期 IP 记录。
+- **Gitee 推送**：使用 Windows 凭据管理器中已保存的凭据，走 HTTPS，无需额外操作。
+- **GitHub 推送走 SSH（重要）**：本机直连 `github.com` 的 HTTPS 存在 DNS 污染与连接重置，因此本仓库已配置为：
+  - `github` 的 fetch 地址仍为官方 `https://github.com/gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git`；
+  - `github` 的 push 地址为 `git@github-shuihu:gaotieyou-com/ruoyi-sqlite-j6f-shuihuzhuan.git`（通过 `git config remote.github.pushurl` 设置，也可查看 `git remote -v`）。
+  - 认证使用**仓库级 Deploy Key（写权限，仅限本仓库）**：私钥文件 `C:\Users\86187\.ssh\shuihu_deploy_ed25519`，公钥已添加到 GitHub 仓库的 Settings → Deploy keys（名称 `local-pc-shuihu-push`）。SSH 别名 `github-shuihu` 配置在 `C:\Users\86187\.ssh\config` 末尾独立段落中，不影响本机其它 GitHub 仓库。
+  - 因此在当前目录直接执行 `git push github master` 同样可用，无需代理或改 hosts。
