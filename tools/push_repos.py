@@ -101,7 +101,7 @@ def push_github_with_dns_fix():
             if stripped.split()[1].lower() == "github.com":
                 continue
         kept.append(line)
-    modified = ("\r\n".join(kept).rstrip("\r\n") + "\r\n%d github.com # __temp_github_push__\r\n" % ip).encode("utf-8")
+    modified = ("\r\n".join(kept).rstrip("\r\n") + "\r\n" + ip + " github.com # __temp_github_push__\r\n").encode("utf-8")
     try:
         with open(HOSTS_PATH, "wb") as f:
             f.write(modified)
