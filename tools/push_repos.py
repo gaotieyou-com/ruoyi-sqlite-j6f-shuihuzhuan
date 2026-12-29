@@ -68,11 +68,11 @@ def ensure_remotes():
 
 def find_working_github_ip():
     # 先用默认解析试一次（若本机代理/VPN 已开或 DNS 正常，直接返回 None 表示无需改 hosts）
-    code, out = run(["curl.exe", "-sS", "-I", "-o", "NUL", "-w", "%{http_code}", "--connect-timeout", "4", "--max-time", "6", "https://github.com/"], check=False)
+    code, out, _ = run(["curl.exe", "-sS", "-I", "-o", "NUL", "-w", "%{http_code}", "--connect-timeout", "4", "--max-time", "6", "https://github.com/"], check=False)
     if code == 0 and out.strip() in ("200", "301", "302"):
         return None
     for ip in CANDIDATE_GH_IPS:
-        code, out = run([
+        code, out, _ = run([
             "curl.exe", "-sS", "-I", "-o", "NUL", "-w", "%{http_code}",
             "--connect-timeout", "4", "--max-time", "6",
             "--resolve", "github.com:443:" + ip, "https://github.com/"
