@@ -1,0 +1,527 @@
+.page-shell {
+  padding-bottom: 48rpx;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 32rpx 28rpx;
+  border-bottom: 1rpx solid #D8CEBE;
+}
+
+.masthead-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 74rpx;
+  height: 104rpx;
+  margin-right: 26rpx;
+  background: #9E3328;
+  color: #FAF7F0;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 32rpx;
+  line-height: 1.2;
+  border-radius: 4rpx;
+}
+
+.masthead-seal text + text {
+  margin-top: 6rpx;
+}
+
+.masthead-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead-kicker {
+  color: #7A7267;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}
+
+.masthead-title {
+  margin: 4rpx 0 6rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 54rpx;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+  line-height: 1.25;
+}
+
+.masthead-desc {
+  color: #575047;
+  font-size: 25rpx;
+  letter-spacing: 2rpx;
+}
+
+.search-entry {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 24rpx 20rpx;
+  padding: 20rpx 24rpx;
+  background: #FAF7F0;
+  border: 1rpx solid #CFC4B0;
+  border-radius: 6rpx;
+}
+
+.search-glass {
+  position: relative;
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 18rpx;
+  border: 3rpx solid #575047;
+  border-radius: 50%;
+}
+
+.search-glass::after {
+  position: absolute;
+  right: -10rpx;
+  bottom: -6rpx;
+  width: 12rpx;
+  height: 3rpx;
+  background: #575047;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.search-placeholder {
+  flex: 1;
+  color: #8A8175;
+  font-size: 26rpx;
+}
+
+.search-action {
+  padding-left: 20rpx;
+  border-left: 1rpx solid #D8CEBE;
+  color: #9E3328;
+  font-size: 25rpx;
+}
+
+.album-frame {
+  margin: 0 24rpx;
+  overflow: hidden;
+}
+
+.banner-swiper {
+  width: 100%;
+  height: 348rpx;
+}
+
+.banner-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.album-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  border-top: 1rpx solid #D8CEBE;
+}
+
+.album-caption-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-right: 20rpx;
+}
+
+.album-title {
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.album-desc {
+  margin-top: 4rpx;
+  color: #7A7267;
+  font-size: 23rpx;
+}
+
+.album-page {
+  color: #9E3328;
+  font-family: Georgia, serif;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.content-section {
+  margin: 36rpx 24rpx 0;
+}
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.category-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 25%;
+  padding: 22rpx 8rpx 20rpx;
+  border-right: 1rpx solid #E2D9C9;
+  border-bottom: 1rpx solid #E2D9C9;
+}
+
+.category-cell:nth-child(4n) {
+  border-right: none;
+}
+
+.category-cell:nth-child(n + 5) {
+  border-bottom: none;
+}
+
+.category-numeral {
+  color: #9E3328;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 20rpx;
+}
+
+.category-name {
+  margin-top: 4rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.category-note {
+  margin-top: 2rpx;
+  color: #8A8175;
+  font-size: 20rpx;
+}
+
+.featured-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.featured-card {
+  width: 224rpx;
+  margin-bottom: 18rpx;
+  overflow: hidden;
+}
+
+.featured-portrait-wrap {
+  position: relative;
+  width: 100%;
+  height: 212rpx;
+  background: #EAE3D5;
+}
+
+.featured-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.featured-seat {
+  position: absolute;
+  left: 10rpx;
+  bottom: 10rpx;
+  padding: 3rpx 10rpx;
+  background: #9E3328;
+  color: #FAF7F0;
+  font-size: 19rpx;
+  line-height: 1.4;
+}
+
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  padding: 14rpx 16rpx 16rpx;
+}
+
+.featured-name {
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.featured-nickname {
+  margin-top: 2rpx;
+  color: #575047;
+  font-size: 23rpx;
+}
+
+.featured-rank {
+  margin-top: 4rpx;
+  color: #8A8175;
+  font-size: 20rpx;
+}
+
+.group-cards {
+  display: flex;
+  justify-content: space-between;
+}
+
+.group-card {
+  position: relative;
+  width: 344rpx;
+  padding: 26rpx 26rpx 28rpx;
+  background: #2E2A25;
+  color: #F3EEE4;
+  border-top: 5rpx solid #9E3328;
+  border-radius: 4rpx;
+}
+
+.group-di {
+  background: #403A33;
+  border-top-color: #A88B5F;
+}
+
+.group-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+
+.group-seal {
+  padding: 3rpx 10rpx;
+  border: 1rpx solid rgba(243, 238, 228, 0.5);
+  color: #F3EEE4;
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+}
+
+.group-number {
+  color: rgba(243, 238, 228, 0.24);
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 62rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.group-title {
+  display: block;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.group-desc {
+  display: block;
+  margin-top: 6rpx;
+  color: rgba(243, 238, 228, 0.68);
+  font-size: 23rpx;
+}
+
+.hero-load-tip {
+  padding: 36rpx 24rpx;
+  background: #FAF7F0;
+  border: 1rpx solid #D8CEBE;
+  border-radius: 6rpx;
+  color: #8A8175;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.hero-load-error {
+  color: #9E3328;
+}
+
+.filter-card {
+  overflow: hidden;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 24rpx 20rpx;
+}
+
+.filter-title {
+  display: block;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.filter-subtitle {
+  display: block;
+  margin-top: 2rpx;
+  color: #8A8175;
+  font-size: 22rpx;
+}
+
+.filter-status {
+  display: flex;
+  align-items: center;
+  color: #7A7267;
+  font-size: 23rpx;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 8rpx;
+  background: #B4A996;
+  border-radius: 50%;
+}
+
+.status-dot.unlocked {
+  background: #9E3328;
+}
+
+.filter-tabs {
+  display: flex;
+  border-top: 1rpx solid #E2D9C9;
+  border-bottom: 1rpx solid #D8CEBE;
+}
+
+.filter-tab {
+  flex: 1;
+  padding: 20rpx 0;
+  color: #7A7267;
+  font-size: 26rpx;
+  text-align: center;
+  border-bottom: 4rpx solid transparent;
+}
+
+.filter-tab.active {
+  color: #9E3328;
+  font-weight: 600;
+  border-bottom-color: #9E3328;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 50%;
+  padding: 22rpx 22rpx;
+  border-right: 1rpx solid #EAE3D5;
+  border-bottom: 1rpx solid #EAE3D5;
+}
+
+.filter-option:nth-child(2n) {
+  border-right: none;
+}
+
+.filter-option-main {
+  display: flex;
+  flex-direction: column;
+  padding-right: 8rpx;
+}
+
+.filter-option-label {
+  color: #26231F;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.filter-option-range {
+  margin-top: 2rpx;
+  color: #8A8175;
+  font-size: 20rpx;
+}
+
+.filter-option-count {
+  color: #9E3328;
+  font-family: Georgia, serif;
+  font-size: 22rpx;
+  white-space: nowrap;
+}
+
+.all-heroes-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 24rpx;
+  color: #26231F;
+  font-size: 26rpx;
+}
+
+.row-arrow {
+  color: #9E3328;
+  font-size: 28rpx;
+}
+
+.quiz-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 28rpx 26rpx 28rpx 32rpx;
+  background: #ECE3D4;
+  border: 1rpx solid #D5C6AF;
+  border-radius: 6rpx;
+}
+
+.quiz-bookmark {
+  width: 8rpx;
+  height: 88rpx;
+  margin-right: 22rpx;
+  background: #9E3328;
+}
+
+.quiz-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.quiz-kicker {
+  color: #9E3328;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+}
+
+.quiz-title {
+  margin-top: 4rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.quiz-desc {
+  margin-top: 4rpx;
+  color: #7A7267;
+  font-size: 22rpx;
+}
+
+.quiz-arrow {
+  color: #9E3328;
+  font-size: 25rpx;
+  white-space: nowrap;
+}
+
+.page-footnote {
+  padding: 32rpx 24rpx 12rpx;
+  color: #8A8175;
+  font-size: 21rpx;
+  text-align: center;
+}
+
+.button-pressed,
+.cell-pressed {
+  background: #EFE8DB;
+}
+
+.card-pressed {
+  opacity: 0.84;
+}

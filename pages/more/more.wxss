@@ -1,0 +1,225 @@
+.more-page {
+  padding-bottom: 64rpx;
+}
+
+.about-masthead {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 28rpx 32rpx;
+  border-bottom: 1rpx solid #D8CEBE;
+}
+
+.about-logo {
+  flex-shrink: 0;
+  width: 152rpx;
+  height: 152rpx;
+  margin-right: 26rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #D8CEBE;
+  border-radius: 50%;
+}
+
+.about-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.about-kicker {
+  color: #9E3328;
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+}
+
+.about-title {
+  margin-top: 6rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.about-desc {
+  margin-top: 8rpx;
+  color: #7A7267;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.content-section {
+  margin: 34rpx 24rpx 0;
+}
+
+.function-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.function-card {
+  display: flex;
+  flex-direction: column;
+  width: 346rpx;
+  margin-bottom: 16rpx;
+  padding: 24rpx 24rpx 22rpx;
+}
+
+.function-index {
+  color: #9E3328;
+  font-family: Georgia, serif;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.function-title {
+  margin-top: 10rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.function-desc {
+  margin-top: 4rpx;
+  color: #8A8175;
+  font-size: 22rpx;
+}
+
+.note-list {
+  overflow: hidden;
+}
+
+.note-row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 22rpx;
+  border-bottom: 1rpx solid #E5DDD0;
+}
+
+.note-row:last-child {
+  border-bottom: none;
+}
+
+.note-label {
+  width: 72rpx;
+  color: #9E3328;
+  font-size: 23rpx;
+}
+
+.note-title {
+  flex: 1;
+  color: #26231F;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.note-arrow {
+  color: #A99F90;
+  font-size: 34rpx;
+}
+
+.intro-card {
+  padding: 8rpx 24rpx;
+}
+
+.intro-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #EAE3D5;
+}
+
+.intro-item:last-child {
+  border-bottom: none;
+}
+
+.intro-term {
+  display: block;
+  color: #9E3328;
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.intro-text {
+  display: block;
+  margin-top: 6rpx;
+  color: #575047;
+  font-size: 25rpx;
+  line-height: 1.8;
+}
+
+.feedback-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24rpx 24rpx 0;
+  padding: 24rpx;
+}
+
+.feedback-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-right: 20rpx;
+}
+
+.feedback-title {
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.feedback-desc {
+  margin-top: 4rpx;
+  color: #8A8175;
+  font-size: 22rpx;
+}
+
+.contact-button {
+  width: 176rpx;
+  min-height: 68rpx;
+  margin: 0;
+  padding: 0 20rpx;
+  background: #FAF7F0;
+  border: 1rpx solid #9E3328;
+  border-radius: 4rpx;
+  color: #9E3328;
+  font-size: 25rpx;
+  line-height: 66rpx;
+}
+
+.contact-button::after {
+  border: none;
+}
+
+.page-colophon {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 48rpx 24rpx 16rpx;
+}
+
+.colophon-main {
+  color: #575047;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 28rpx;
+  letter-spacing: 4rpx;
+}
+
+.colophon-sub {
+  margin-top: 6rpx;
+  color: #8A8175;
+  font-size: 21rpx;
+}
+
+.card-pressed {
+  opacity: 0.84;
+}
+
+.row-pressed {
+  background: #EFE8DB;
+}
+
+.button-pressed {
+  opacity: 0.78;
+}

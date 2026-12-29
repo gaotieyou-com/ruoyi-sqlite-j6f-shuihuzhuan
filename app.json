@@ -1,0 +1,45 @@
+{
+  "style": "v2",
+  "componentFramework": "exparser",
+  "pages": [
+    "pages/index/index",
+    "pages/search/search",
+    "pages/list/list",
+    "pages/tiangang/tiangang",
+    "pages/disha/disha",
+    "pages/detail/detail",
+    "pages/more/more",
+    "pages/quiz/quiz"
+  ],
+  "window": {
+    "backgroundColor": "#F3EEE4",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F3EEE4",
+    "navigationBarTitleText": "梁山好汉图108将",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7A7267",
+    "selectedColor": "#9E3328",
+    "backgroundColor": "#FAF7F0",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "图鉴"
+      },
+      {
+        "pagePath": "pages/tiangang/tiangang",
+        "text": "天罡"
+      },
+      {
+        "pagePath": "pages/disha/disha",
+        "text": "地煞"
+      },
+      {
+        "pagePath": "pages/more/more",
+        "text": "卷外"
+      }
+    ]
+  }
+}

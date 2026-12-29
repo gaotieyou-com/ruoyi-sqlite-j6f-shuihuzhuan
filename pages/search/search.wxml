@@ -1,0 +1,125 @@
+<view class="search-page">
+  <view class="search-toolbar">
+    <view class="search-input-box">
+      <view class="search-glass" aria-hidden="true"></view>
+      <input
+        class="search-input"
+        type="text"
+        focus="{{true}}"
+        confirm-type="search"
+        placeholder="姓名、绰号、星号、兵器或籍贯"
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="handleSearchInput"
+        bindconfirm="handleSearchConfirm"
+      />
+      <text
+        class="clear-input-btn"
+        wx:if="{{searchKeyword}}"
+        bindtap="clearSearchKeyword"
+        aria-label="清空搜索词"
+      >×</text>
+    </view>
+    <text class="cancel-button" bindtap="handleCancelTap">取消</text>
+  </view>
+
+  <view class="result-section" wx:if="{{hasSearchKeyword}}">
+    <view class="result-summary">
+      <text>检索“{{searchKeyword}}”</text>
+      <text class="result-count">共 {{totalCount}} 条</text>
+    </view>
+
+    <view class="search-status paper-card" wx:if="{{loading}}">正在检索接口数据…</view>
+
+    <view class="search-status paper-card" wx:elif="{{loadFailed}}">
+      <text class="error-text">{{errorText}}</text>
+      <view class="retry-btn" bindtap="retrySearch">重试</view>
+    </view>
+
+    <block wx:else>
+      <view class="result-list paper-card" wx:if="{{searchResults.length > 0}}">
+        <view
+          class="result-row"
+          wx:for="{{searchResults}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="openHeroDetail"
+          hover-class="row-pressed"
+        >
+          <text class="result-seat">{{item.seat}}</text>
+          <image class="result-avatar" mode="aspectFill" src="{{item.avatar}}" lazy-load="{{true}}"></image>
+          <view class="result-info">
+            <view class="result-name-line">
+              <text class="result-name">{{item.name}}</text>
+              <text class="result-nickname">{{item.nicknameLabel}}</text>
+            </view>
+            <text class="result-meta">{{item.rank}} · {{item.role}} · {{item.title}}</text>
+          </view>
+          <text class="row-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="no-result" wx:else>
+        <text class="no-result-mark">未寻得</text>
+        <text class="no-result-title">没有找到与“{{searchKeyword}}”相关的人物</text>
+        <text class="no-result-hint">可尝试：宋江、花和尚、天魁星、禅杖、郓城</text>
+      </view>
+
+      <view class="pagination-bar paper-card" wx:if="{{totalPages > 1}}">
+        <view class="page-btn {{currentPage <= 1 ? 'disabled' : ''}}" data-page="{{currentPage - 1}}" bindtap="goToPage">上一页</view>
+        <view class="page-numbers">
+          <text
+            class="page-number {{item === currentPage ? 'active' : ''}}"
+            wx:for="{{pageNumbers}}"
+            wx:key="*this"
+            data-page="{{item}}"
+            bindtap="goToPage"
+          >{{item}}</text>
+        </view>
+        <view class="page-btn {{currentPage >= totalPages ? 'disabled' : ''}}" data-page="{{currentPage + 1}}" bindtap="goToPage">下一页</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="empty-search-content" wx:else>
+    <view class="keyword-section" wx:if="{{recentKeywords.length > 0}}">
+      <view class="section-heading">
+        <text class="keyword-heading">最近查阅</text>
+        <text class="clear-history-btn" bindtap="clearRecentKeywords">清空</text>
+      </view>
+      <view class="keyword-tags">
+        <text
+          class="keyword-chip"
+          wx:for="{{recentKeywords}}"
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bindtap="applyKeywordSearch"
+          hover-class="chip-pressed"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <view class="keyword-section">
+      <view class="section-heading">
+        <text class="keyword-heading">常查人物与词目</text>
+      </view>
+      <view class="keyword-tags">
+        <text
+          class="keyword-chip hot-chip"
+          wx:for="{{hotKeywords}}"
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bindtap="applyKeywordSearch"
+          hover-class="chip-pressed"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <view class="search-guide paper-card">
+      <text class="guide-title">检索范围说明</text>
+      <text class="guide-line">人物姓名与绰号：如“武松”“行者”</text>
+      <text class="guide-line">星号与职务：如“天孤星”“步军头领”</text>
+      <text class="guide-line">兵器与籍贯：如“禅杖”“清河县”</text>
+    </view>
+  </view>
+</view>

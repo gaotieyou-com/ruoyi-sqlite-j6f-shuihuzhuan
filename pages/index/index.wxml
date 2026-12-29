@@ -1,0 +1,194 @@
+<view class="page-shell">
+  <view class="masthead">
+    <view class="masthead-seal" aria-hidden="true">
+      <text>水</text>
+      <text>浒</text>
+    </view>
+    <view class="masthead-copy">
+      <text class="masthead-kicker">施耐庵《水浒传》人物整理</text>
+      <text class="masthead-title">梁山群英谱</text>
+      <text class="masthead-desc">天罡三十六星 · 地煞七十二星</text>
+    </view>
+  </view>
+
+  <view class="search-entry" bindtap="openSearchPage" hover-class="button-pressed">
+    <view class="search-glass" aria-hidden="true"></view>
+    <text class="search-placeholder">查姓名、绰号、星号或兵器</text>
+    <text class="search-action">检索</text>
+  </view>
+
+  <view class="album-frame paper-card">
+    <swiper
+      class="banner-swiper"
+      autoplay="{{true}}"
+      circular="{{true}}"
+      interval="4500"
+      duration="500"
+      bindchange="handleBannerChange"
+    >
+      <swiper-item wx:for="{{banners}}" wx:key="title">
+        <image class="banner-image" mode="aspectFill" src="{{item.image}}"></image>
+      </swiper-item>
+    </swiper>
+    <view class="album-caption">
+      <view class="album-caption-text">
+        <text class="album-title">{{banners[currentBannerIndex].title}}</text>
+        <text class="album-desc">{{banners[currentBannerIndex].description}}</text>
+      </view>
+      <text class="album-page">{{bannerProgressText}}</text>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">八门观人</text>
+      </view>
+      <text class="section-heading-extra">按阵营与归宿查阅</text>
+    </view>
+    <view class="category-grid paper-card">
+      <view
+        class="category-cell"
+        wx:for="{{quickCategories}}"
+        wx:key="preset"
+        data-preset="{{item.preset}}"
+        data-title="{{item.name}}"
+        bindtap="openQuickCategory"
+        hover-class="cell-pressed"
+      >
+        <text class="category-numeral">{{item.numeral}}</text>
+        <text class="category-name">{{item.name}}</text>
+        <text class="category-note">{{item.note}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">人物选读</text>
+      </view>
+      <view class="heading-actions">
+        <text class="text-button" bindtap="refreshFeaturedHeroes">换一批</text>
+        <text class="text-button" bindtap="openRandomHero">随缘翻一册</text>
+      </view>
+    </view>
+    <view class="hero-load-tip" wx:if="{{!dataReady && !heroLoadFailed}}">正在加载接口人物数据…</view>
+    <view class="hero-load-tip hero-load-error" wx:elif="{{heroLoadFailed}}" bindtap="loadRemoteHeroes">人物数据加载失败，点击重试</view>
+    <view class="featured-grid">
+      <view
+        class="featured-card paper-card"
+        wx:for="{{featuredHeroes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="openHeroDetail"
+        hover-class="card-pressed"
+      >
+        <view class="featured-portrait-wrap">
+          <image class="featured-portrait" mode="aspectFill" src="{{item.avatar}}" lazy-load="{{true}}"></image>
+          <text class="featured-seat">{{item.seatLabel}}</text>
+        </view>
+        <view class="featured-body">
+          <text class="featured-name">{{item.name}}</text>
+          <text class="featured-nickname">{{item.nickname}}</text>
+          <text class="featured-rank">{{item.rank}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">星宿分卷</text>
+      </view>
+    </view>
+    <view class="group-cards">
+      <view class="group-card group-tian" bindtap="openTiangangTab" hover-class="card-pressed">
+        <view class="group-card-top">
+          <text class="group-seal">天罡</text>
+          <text class="group-number">卅六</text>
+        </view>
+        <text class="group-title">三十六天罡</text>
+        <text class="group-desc">梁山核心三十六位头领</text>
+      </view>
+      <view class="group-card group-di" bindtap="openDishaTab" hover-class="card-pressed">
+        <view class="group-card-top">
+          <text class="group-seal">地煞</text>
+          <text class="group-number">七二</text>
+        </view>
+        <text class="group-title">七十二地煞</text>
+        <text class="group-desc">各司职事与江湖能士</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="filter-card paper-card">
+      <view class="filter-header">
+        <view>
+          <text class="filter-title">条件检索</text>
+          <text class="filter-subtitle">武力数值仅供趣味参考</text>
+        </view>
+        <view class="filter-status">
+          <view class="status-dot {{filterUnlocked ? 'unlocked' : ''}}"></view>
+          <text>{{filterUnlocked ? '已开放' : '观影解锁'}}</text>
+        </view>
+      </view>
+
+      <view class="filter-tabs">
+        <view
+          class="filter-tab {{activeFilterTab === item.key ? 'active' : ''}}"
+          wx:for="{{filterTabs}}"
+          wx:key="key"
+          data-tab="{{item.key}}"
+          bindtap="toggleFilterPanel"
+        >
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="filter-options" wx:if="{{activeFilterTab}}">
+        <view
+          class="filter-option"
+          wx:for="{{activeFilterTab === 'power' ? powerOptions : (activeFilterTab === 'fate' ? fateOptions : roleOptions)}}"
+          wx:for-item="option"
+          wx:key="preset"
+          data-preset="{{option.preset}}"
+          data-title="{{option.label}}"
+          data-locked="{{true}}"
+          bindtap="handleFilterOptionTap"
+          hover-class="cell-pressed"
+        >
+          <view class="filter-option-main">
+            <text class="filter-option-label">{{option.label}}</text>
+            <text class="filter-option-range">{{option.range}}</text>
+          </view>
+          <text class="filter-option-count">{{option.count}} 人</text>
+        </view>
+      </view>
+
+      <view class="all-heroes-row" bindtap="openAllHeroes" hover-class="cell-pressed">
+        <text>查阅完整一百零八将名录</text>
+        <text class="row-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-section quiz-section" bindtap="openQuizPage" hover-class="button-pressed">
+    <view class="quiz-bookmark"></view>
+    <view class="quiz-copy">
+      <text class="quiz-kicker">水浒常识小试</text>
+      <text class="quiz-title">八题小卷，测测你的水浒功底</text>
+      <text class="quiz-desc">随机抽题 · 每题附简明解析</text>
+    </view>
+    <text class="quiz-arrow">作答 →</text>
+  </view>
+
+  <view class="page-footnote">
+    <text>资料据《水浒传》整理，仅供古典文学阅读参考</text>
+  </view>
+</view>

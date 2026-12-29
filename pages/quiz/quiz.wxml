@@ -1,0 +1,61 @@
+<view class="quiz-page">
+  <view class="quiz-body" wx:if="{{!showResult}}">
+    <view class="progress-card paper-card">
+      <view class="progress-meta">
+        <text>第 {{currentIndex + 1}} 题 / 共 {{totalQuestions}} 题</text>
+        <text class="progress-score">已答对 {{score}} 题</text>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{progress}}%;"></view>
+      </view>
+    </view>
+
+    <view class="question-card">
+      <text class="question-kicker">单选 · 每题一分</text>
+      <text class="question-text">{{questionView.question}}</text>
+    </view>
+
+    <view class="option-list">
+      <view
+        class="option-item {{item.stateClass}}"
+        wx:for="{{questionView.options}}"
+        wx:key="letter"
+        data-index="{{index}}"
+        bindtap="handleOptionTap"
+        hover-class="{{selectedIndex === -1 ? 'option-pressed' : ''}}"
+      >
+        <view class="option-letter">{{item.letter}}</view>
+        <text class="option-text">{{item.text}}</text>
+        <text class="option-status" wx:if="{{item.stateClass === 'correct'}}">对</text>
+        <text class="option-status" wx:elif="{{item.stateClass === 'wrong'}}">错</text>
+      </view>
+    </view>
+
+    <view class="explanation-card paper-card" wx:if="{{showExplanation}}">
+      <view class="explanation-header">
+        <text class="explanation-badge {{isCorrect ? 'correct' : 'wrong'}}">{{isCorrect ? '答对了' : '再想想'}}</text>
+        <text class="explanation-label">小注</text>
+      </view>
+      <text class="explanation-text">{{explanation}}</text>
+      <view class="primary-button next-button" bindtap="handleNextQuestion" hover-class="button-pressed">
+        {{isLastQuestion ? '查看本卷成绩' : '下一题'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="result-sheet" wx:else>
+    <view class="result-seal">{{levelSeal}}</view>
+    <text class="result-kicker">本卷已毕</text>
+    <view class="result-score-row">
+      <text class="result-score">{{score}}</text>
+      <text class="result-total">/ {{totalQuestions}}</text>
+    </view>
+    <text class="result-level">{{levelText}}</text>
+    <text class="result-desc">{{levelDesc}}</text>
+
+    <view class="result-actions">
+      <view class="primary-button result-button" bindtap="handleRetryTap" hover-class="button-pressed">再答一卷</view>
+      <view class="secondary-button result-button" bindtap="handleBackTap" hover-class="button-pressed">返回图鉴</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,101 @@
+<view class="more-page">
+  <view class="about-masthead">
+    <image class="about-logo" mode="aspectFit" src="/images/logo.png"></image>
+    <view class="about-heading">
+      <text class="about-kicker">卷外余话</text>
+      <text class="about-title">读水浒，先识其世</text>
+      <text class="about-desc">翻阅名录之余，聊几句星宿、绰号与版本。</text>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">常用功能</text>
+      </view>
+    </view>
+    <view class="function-grid">
+      <view class="function-card paper-card" bindtap="openAllHeroes" hover-class="card-pressed">
+        <text class="function-index">01</text>
+        <text class="function-title">百八全录</text>
+        <text class="function-desc">按座次查看全部头领</text>
+      </view>
+      <view class="function-card paper-card" bindtap="openPowerRank" hover-class="card-pressed">
+        <text class="function-index">02</text>
+        <text class="function-title">武力参考榜</text>
+        <text class="function-desc">按武力参考值排序</text>
+      </view>
+      <view class="function-card paper-card" bindtap="openQuizPage" hover-class="card-pressed">
+        <text class="function-index">03</text>
+        <text class="function-title">常识小试</text>
+        <text class="function-desc">八题一答，附简明解析</text>
+      </view>
+      <view class="function-card paper-card" bindtap="openRandomHero" hover-class="card-pressed">
+        <text class="function-index">04</text>
+        <text class="function-title">随机翻阅</text>
+        <text class="function-desc">随手抽一位梁山人物</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">读史小识</text>
+      </view>
+      <text class="section-heading-extra">轻触展开</text>
+    </view>
+    <view class="note-list paper-card">
+      <view
+        class="note-row"
+        wx:for="{{readingNotes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="openReadingNote"
+        hover-class="row-pressed"
+      >
+        <text class="note-label">{{item.label}}</text>
+        <text class="note-title">{{item.title}}</text>
+        <text class="note-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">图鉴说明</text>
+      </view>
+    </view>
+    <view class="intro-card paper-card">
+      <view class="intro-item">
+        <text class="intro-term">内容来源</text>
+        <text class="intro-text">以施耐庵《水浒传》人物体系为底本整理。武力参考值仅作趣味浏览，不代表权威文史定论。</text>
+      </view>
+      <view class="intro-item">
+        <text class="intro-term">画像说明</text>
+        <text class="intro-text">人物像采用水墨画风格，意在营造古典阅读氛围，不作为古代人物真实相貌依据。</text>
+      </view>
+      <view class="intro-item">
+        <text class="intro-term">使用声明</text>
+        <text class="intro-text">本图鉴用于传统文化交流与古典文学阅读参考，不作商业文史结论使用。</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="feedback-card paper-card">
+    <view class="feedback-copy">
+      <text class="feedback-title">有错漏之处？</text>
+      <text class="feedback-desc">欢迎反馈人物信息、错字或功能问题。</text>
+    </view>
+    <button class="contact-button" open-type="contact" hover-class="button-pressed">联系客服</button>
+  </view>
+
+  <view class="page-colophon">
+    <text class="colophon-main">梁山好汉图鉴</text>
+    <text class="colophon-sub">据《水浒传》整理 · 仅供阅读参考</text>
+  </view>
+</view>

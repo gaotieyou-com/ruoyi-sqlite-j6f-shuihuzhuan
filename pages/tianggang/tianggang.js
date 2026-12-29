@@ -1,0 +1,1 @@
+var a=require("../../data/heroes.js");Page({data:{heroes:[]},onLoad:function(){var e=a.filter((function(a){return"tian"===a.category}));this.setData({heroes:e})},goToDetail:function(a){var e=a.currentTarget.dataset.id;wx.navigateTo({url:"/pages/detail/detail?id="+e})}});

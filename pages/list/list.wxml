@@ -1,0 +1,82 @@
+<view class="list-page">
+  <view class="list-masthead">
+    <text class="list-kicker">梁山人物名录</text>
+    <text class="list-title">{{title}}</text>
+    <view class="list-meta-row">
+      <text class="list-count">共 {{totalCount}} 位头领 · 第 {{currentPage || 1}} / {{totalPages || 1}} 页</text>
+      <view class="sort-switch">
+        <text
+          class="sort-option {{sortMode === 'seat' ? 'active' : ''}}"
+          data-mode="seat"
+          bindtap="changeSortMode"
+        >按座次</text>
+        <text
+          class="sort-option {{sortMode === 'power' ? 'active' : ''}}"
+          data-mode="power"
+          bindtap="changeSortMode"
+        >按武力</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="status-card paper-card" wx:if="{{loading}}">正在从接口加载人物数据…</view>
+
+  <view class="status-card paper-card" wx:elif="{{loadFailed}}">
+    <text class="error-text">{{errorText}}</text>
+    <view class="retry-btn" bindtap="retryLoad">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="roster-list paper-card" wx:if="{{heroes.length > 0}}">
+      <view
+        class="roster-row"
+        wx:for="{{heroes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="openHeroDetail"
+        hover-class="row-pressed"
+      >
+        <view class="roster-seat-col">
+          <text class="roster-seat-number">{{item.seat}}</text>
+          <text class="roster-seat-caption">席</text>
+        </view>
+        <image class="roster-avatar" mode="aspectFill" src="{{item.avatar}}" lazy-load="{{true}}"></image>
+        <view class="roster-info">
+          <view class="roster-name-row">
+            <text class="roster-name">{{item.name}}</text>
+            <text class="roster-nickname">{{item.nicknameLabel}}</text>
+          </view>
+          <text class="roster-star">{{item.rank}} · {{item.title}}</text>
+        </view>
+        <view class="roster-power">
+          <text class="power-number">{{item.power}}</text>
+          <text class="power-label">武力</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>当前条件下暂无匹配人物</view>
+
+    <view class="pagination-bar paper-card" wx:if="{{totalPages > 1}}">
+      <view
+        class="page-btn {{currentPage <= 1 ? 'disabled' : ''}}"
+        data-page="{{currentPage - 1}}"
+        bindtap="goToPage"
+      >上一页</view>
+      <view class="page-numbers">
+        <text
+          class="page-number {{item === currentPage ? 'active' : ''}}"
+          wx:for="{{pageNumbers}}"
+          wx:key="*this"
+          data-page="{{item}}"
+          bindtap="goToPage"
+        >{{item}}</text>
+      </view>
+      <view
+        class="page-btn {{currentPage >= totalPages ? 'disabled' : ''}}"
+        data-page="{{currentPage + 1}}"
+        bindtap="goToPage"
+      >下一页</view>
+    </view>
+  </block>
+</view>

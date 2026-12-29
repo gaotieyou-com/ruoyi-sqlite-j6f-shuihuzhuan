@@ -1,0 +1,78 @@
+<view class="container">
+    <view class="vip-header">
+        <image class="header-bg" mode="aspectFill" src="/images/vip_bg.jpg"></image>
+        <view class="header-content">
+            <text class="vip-icon">👑</text>
+            <text class="vip-title">全站典藏 · 解锁完整文史内容</text>
+            <text class="vip-subtitle">尊享梁山108将全套深度内容</text>
+        </view>
+    </view>
+    <view class="benefits-section">
+        <view class="section-title">✨ 会员专属权益</view>
+        <view class="benefits-list">
+            <view class="benefit-item" wx:for="{{memberBenefits}}" wx:key="index">
+                <view class="benefit-icon">{{item.icon}}</view>
+                <view class="benefit-content">
+                    <text class="benefit-title">{{item.title}}</text>
+                    <text class="benefit-desc">{{item.desc}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="price-section" wx:if="{{!isVip}}">
+        <view class="price-card">
+            <view class="price-tag">限时典藏解锁</view>
+            <view class="price-display">
+                <text class="price-currency">¥</text>
+                <text class="price-value">9.9</text>
+                <text class="price-unit">/永久有效</text>
+            </view>
+            <view class="price-original">
+                <text>原价 ¥99</text>
+            </view>
+        </view>
+        <view bindtap="openVip" class="open-btn">
+            <text class="btn-text">立即开通终身会员</text>
+        </view>
+        <view class="price-tip">
+            <text>支付成功后即可永久解锁全部会员权益</text>
+        </view>
+    </view>
+    <view class="vip-status" wx:if="{{isVip}}">
+        <view class="vip-badge">
+            <text class="badge-icon">👑</text>
+            <text class="badge-text">尊贵会员</text>
+        </view>
+        <text class="vip-message">您已拥有全部会员权益</text>
+    </view>
+    <view class="share-section">
+        <view bindtap="onShareAppMessage" class="share-card">
+            <text class="share-icon">🎁</text>
+            <view class="share-content">
+                <text class="share-title">邀请好友 双方得福利</text>
+                <text class="share-desc">分享给好友，好友开通后您可获得奖励</text>
+            </view>
+            <text class="share-arrow">›</text>
+        </view>
+    </view>
+    <view class="faq-section">
+        <view class="section-title">❓ 常见问题</view>
+        <view class="faq-list">
+            <view class="faq-item">
+                <text class="faq-q">Q: 支付安全吗？</text>
+                <text class="faq-a">A: 使用微信官方支付，安全有保障。</text>
+            </view>
+            <view class="faq-item">
+                <text class="faq-q">Q: 会员权益会过期吗？</text>
+                <text class="faq-a">A: 一次性购买，永久有效。</text>
+            </view>
+            <view class="faq-item">
+                <text class="faq-q">Q: 如何查看会员状态？</text>
+                <text class="faq-a">A: 登录小程序即可查看会员标识。</text>
+            </view>
+        </view>
+    </view>
+    <view class="footer-disclaimer">
+        <text>本服务由小程序提供，内容仅供文史学习参考</text>
+    </view>
+</view>

@@ -1,0 +1,11 @@
+# 嵌套的后台独立 Git 仓库，不纳入本小程序仓库
+ruoyi-sqlite-j6f-plus/
+
+# 微信开发者工具本地私有配置
+project.private.config.json
+
+# 系统与依赖杂项
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

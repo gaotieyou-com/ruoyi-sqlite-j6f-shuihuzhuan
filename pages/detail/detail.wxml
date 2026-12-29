@@ -1,0 +1,210 @@
+<view class="detail-loading paper-card" wx:if="{{loading}}">
+  <text>正在加载人物档案…</text>
+</view>
+
+<view class="detail-page" wx:elif="{{hero}}">
+  <view class="hero-sheet">
+    <view class="hero-portrait-frame">
+      <image class="hero-portrait" mode="aspectFill" src="{{displayImage}}" binderror="handleDetailImageError" bindtap="openImagePreview"></image>
+      <text class="hero-seat-ribbon">{{hero.seatLabel}}</text>
+      <view class="hero-portrait-zoom-btn" catchtap="openImagePreview" hover-class="thumb-pressed">放大</view>
+    </view>
+
+    <view class="hero-summary">
+      <text class="hero-star-label">{{hero.rank}}</text>
+      <view class="hero-name-row">
+        <text class="hero-name">{{hero.name}}</text>
+        <text class="hero-seal-mini">水泊</text>
+      </view>
+      <text class="hero-nickname">{{hero.nicknameLabel}}</text>
+      <view class="hero-meta-list">
+        <text class="hero-meta-line">{{hero.groupFullLabel}}</text>
+        <text class="hero-meta-line">{{hero.title}}</text>
+      </view>
+      <view class="hero-power-line">
+        <text class="power-label">武力参考</text>
+        <text class="power-value">{{hero.power}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section paper-card portrait-card">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">人物画像</text>
+      </view>
+      <text class="section-heading-extra">支持双指缩放查看</text>
+    </view>
+
+    <view class="detail-thumb-frame" bindtap="openImagePreview" hover-class="thumb-pressed">
+      <image class="detail-thumb-image" mode="aspectFit" src="{{displayImage}}" binderror="handleDetailImageError"></image>
+      <text class="detail-thumb-seat">{{hero.seatLabel}}</text>
+    </view>
+
+    <view class="portrait-caption-row">
+      <text class="portrait-caption">{{hero.name}} · {{hero.nicknameLabel}} · {{hero.title}}</text>
+    </view>
+  </view>
+
+  <view class="detail-section paper-card">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">人物小传</text>
+      </view>
+    </view>
+    <text class="story-body">{{hero.story}}</text>
+  </view>
+
+  <view class="detail-section paper-card">
+    <view class="section-heading">
+      <view class="section-heading-main">
+        <view class="section-heading-mark"></view>
+        <text class="section-heading-title">档案细目</text>
+      </view>
+    </view>
+    <view class="archive-grid">
+      <view class="archive-cell">
+        <text class="archive-label">星号</text>
+        <text class="archive-value">{{hero.rank}}</text>
+      </view>
+      <view class="archive-cell">
+        <text class="archive-label">座次</text>
+        <text class="archive-value">{{hero.seatLabel}}</text>
+      </view>
+      <view class="archive-cell">
+        <text class="archive-label">籍贯出身</text>
+        <text class="archive-value">{{hero.origin}}</text>
+      </view>
+      <view class="archive-cell">
+        <text class="archive-label">性情</text>
+        <text class="archive-value">{{hero.personality}}</text>
+      </view>
+      <view class="archive-cell">
+        <text class="archive-label">作战分工</text>
+        <text class="archive-value">{{hero.role}}</text>
+      </view>
+      <view class="archive-cell">
+        <text class="archive-label">拿手本领</text>
+        <text class="archive-value">{{hero.specialty}}</text>
+      </view>
+      <view class="archive-cell archive-cell-wide">
+        <text class="archive-label">惯用兵器</text>
+        <text class="archive-value">{{hero.weapon}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="ending-sheet">
+    <view class="ending-header">
+      <text class="ending-kicker">人物归宿</text>
+      <text class="ending-tag">{{hero.fate}}</text>
+    </view>
+    <text class="ending-body">{{hero.ending}}</text>
+  </view>
+
+  <view class="detail-section related-card paper-card">
+    <view class="related-header" bindtap="handleRelatedSectionTap">
+      <view class="related-copy">
+        <text class="related-title">同卷相关人物</text>
+        <text class="related-subtitle">按作战分工与星宿阵营延伸阅读</text>
+      </view>
+      <text class="related-toggle">{{showRelatedHeroes ? '收起' : (relatedUnlocked || isVip ? '展开 →' : '观影展开')}}</text>
+    </view>
+
+    <view class="related-list" wx:if="{{showRelatedHeroes}}">
+      <view
+        class="related-item"
+        wx:for="{{relatedHeroes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="openRelatedHero"
+        hover-class="row-pressed"
+      >
+        <image class="related-avatar" mode="aspectFill" src="{{item.avatar}}" lazy-load="{{true}}"></image>
+        <view class="related-info">
+          <view>
+            <text class="related-name">{{item.name}}</text>
+            <text class="related-nickname">{{item.nicknameLabel}}</text>
+          </view>
+          <text class="related-meta">{{item.seatLabel}} · {{item.rank}} · {{item.title}}</text>
+        </view>
+        <text class="row-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-actions">
+    <view class="primary-button save-button" bindtap="saveHeroPortrait" hover-class="button-pressed">保存人物画像</view>
+    <view class="secondary-button random-button" bindtap="openRandomHero" hover-class="button-pressed">再翻一位</view>
+  </view>
+
+  <view class="detail-footnote">武力数值为趣味参考，人物情节以原著描写为准</view>
+</view>
+
+<view class="not-found" wx:else>
+  <text class="not-found-seal">{{loadError ? '断卷' : '空卷'}}</text>
+  <text class="not-found-title">{{loadError ? '人物数据加载失败' : '未能找到这位人物'}}</text>
+  <text class="not-found-desc">{{loadError ? errorText : '链接参数可能有误，或该人物不在当前名录中。'}}</text>
+  <view class="secondary-button not-found-button" wx:if="{{loadError}}" bindtap="retryLoadHero">重新加载</view>
+  <view class="secondary-button not-found-button" bindtap="goBackToIndex">返回图鉴首页</view>
+</view>
+
+<!-- 全屏放大页面：中部双指缩放查看，下方固定 Banner 广告位 -->
+<view class="image-preview-mask" wx:if="{{showImagePreview && hero}}" catchtouchmove="noop">
+  <view class="preview-topbar">
+    <view class="preview-title-wrap">
+      <text class="preview-title">{{hero.name}} · 人物画像</text>
+      <text class="preview-subtitle">{{hero.nickname}} · 当前缩放 {{scalePercent}}%</text>
+    </view>
+    <view class="preview-close-btn" bindtap="closeImagePreview">关闭 ×</view>
+  </view>
+
+  <view class="preview-stage">
+    <movable-area class="preview-movable-area" scale-area="{{true}}">
+      <movable-view
+        class="preview-movable-view"
+        direction="all"
+        scale="{{true}}"
+        scale-min="1"
+        scale-max="5"
+        scale-value="{{scaleValue}}"
+        animation="{{true}}"
+        out-of-bounds="{{true}}"
+        bindscale="handleImageScale"
+      >
+        <image
+          class="preview-large-image"
+          src="{{displayImage}}"
+          mode="aspectFit"
+          binderror="handleDetailImageError"
+          bindtap="handlePreviewImageTap"
+        ></image>
+      </movable-view>
+    </movable-area>
+  </view>
+
+  <view class="preview-controls">
+    <view class="preview-ctrl-btn" bindtap="zoomOut">－</view>
+    <view class="preview-ctrl-reset" bindtap="resetImageScale">1:1 复原</view>
+    <view class="preview-ctrl-btn" bindtap="zoomIn">＋</view>
+    <text class="preview-tip">双指缩放 · 拖动查看 · 双击放大</text>
+  </view>
+
+  <view class="preview-ad-section">
+    <view class="preview-ad-label">广告</view>
+    <view class="preview-ad-body">
+      <ad
+        wx:if="{{bannerAdUnitId && !bannerAdFailed}}"
+        unit-id="{{bannerAdUnitId}}"
+        bindload="handleBannerAdLoad"
+        binderror="handleBannerAdError"
+      ></ad>
+      <view class="preview-ad-placeholder" wx:else>
+        <text class="ad-placeholder-title">Banner 广告位</text>
+        <text class="ad-placeholder-desc">{{bannerAdFailed ? '广告暂未填充或广告位 ID 待配置' : '放大页面下方广告位已就位'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<view class="container">
+    <view class="header">
+        <view class="title">天罡三十六星</view>
+        <view class="subtitle">梁山泊核心主力·三十六天罡</view>
+    </view>
+    <view class="hero-list">
+        <view bindtap="goToDetail" class="hero-item" data-id="{{item.id}}" wx:for="{{heroes}}" wx:key="id">
+            <image class="hero-avatar" mode="aspectFill" src="{{item.avatar}}"></image>
+            <view class="hero-info">
+                <view class="hero-rank">{{item.rank}}</view>
+                <view class="hero-name">{{item.name}}</view>
+                <view class="hero-nickname">{{item.nickname}}</view>
+            </view>
+            <view class="hero-seat">第{{item.seat}}位</view>
+        </view>
+    </view>
+    <view class="bottom-space"></view>
+</view>

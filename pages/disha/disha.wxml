@@ -1,0 +1,65 @@
+<view class="star-page">
+  <view class="star-header">
+    <view class="star-header-seal">地煞</view>
+    <view class="star-header-body">
+      <text class="star-kicker">七十二地煞星 · 座次三十七至一百零八</text>
+      <text class="star-title">地煞七十二星</text>
+      <text class="star-desc">将校、文书、医匠、斥候，各展所长。</text>
+    </view>
+    <text class="star-total">72</text>
+  </view>
+
+  <view class="status-card paper-card" wx:if="{{loading}}">正在加载地煞名录…</view>
+  <view class="status-card paper-card" wx:elif="{{loadFailed}}">
+    <text class="error-text">{{errorText}}</text>
+    <view class="retry-btn" bindtap="loadHeroes">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="roster-table paper-card">
+      <view class="roster-table-head">
+        <text>座次</text>
+        <text>画像</text>
+        <text class="head-person">名讳与星号</text>
+        <text>职司</text>
+      </view>
+      <view
+        class="roster-table-row"
+        wx:for="{{heroes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="openHeroDetail"
+        hover-class="row-pressed"
+      >
+        <view class="cell-seat">
+          <text class="cell-seat-num">{{item.seat}}</text>
+        </view>
+        <image class="cell-avatar" mode="aspectFill" src="{{item.avatar}}" lazy-load="{{true}}"></image>
+        <view class="cell-person">
+          <view class="person-line">
+            <text class="person-name">{{item.name}}</text>
+            <text class="person-nickname">{{item.nicknameLabel}}</text>
+          </view>
+          <text class="person-star">{{item.rank}}</text>
+        </view>
+        <text class="cell-role">{{item.role}}</text>
+      </view>
+    </view>
+
+    <view class="page-summary">共 {{totalCount}} 位 · 第 {{currentPage}} / {{totalPages || 1}} 页</view>
+
+    <view class="pagination-bar paper-card" wx:if="{{totalPages > 1}}">
+      <view class="page-btn {{currentPage <= 1 ? 'disabled' : ''}}" data-page="{{currentPage - 1}}" bindtap="goToPage">上一页</view>
+      <view class="page-numbers">
+        <text
+          class="page-number {{item === currentPage ? 'active' : ''}}"
+          wx:for="{{pageNumbers}}"
+          wx:key="*this"
+          data-page="{{item}}"
+          bindtap="goToPage"
+        >{{item}}</text>
+      </view>
+      <view class="page-btn {{currentPage >= totalPages ? 'disabled' : ''}}" data-page="{{currentPage + 1}}" bindtap="goToPage">下一页</view>
+    </view>
+  </block>
+</view>

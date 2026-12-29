@@ -1,0 +1,102 @@
+/* 全局视觉基调：宣纸底、墨色字、朱砂印，减少渐变与发光阴影。 */
+page {
+  min-height: 100%;
+  background: #F3EEE4;
+  color: #26231F;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+input,
+button {
+  box-sizing: border-box;
+}
+
+.paper-card {
+  background: #FAF7F0;
+  border: 1rpx solid #D8CEBE;
+  border-radius: 8rpx;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-heading-main {
+  display: flex;
+  align-items: center;
+}
+
+.section-heading-mark {
+  width: 6rpx;
+  height: 30rpx;
+  margin-right: 14rpx;
+  background: #9E3328;
+}
+
+.section-heading-title {
+  color: #26231F;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.section-heading-extra {
+  color: #8A8175;
+  font-size: 24rpx;
+}
+
+.text-button {
+  color: #9E3328;
+  font-size: 26rpx;
+  padding: 6rpx 0 6rpx 20rpx;
+}
+
+.primary-button,
+.secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  border-radius: 6rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.primary-button {
+  background: #9E3328;
+  color: #FAF7F0;
+  border: 1rpx solid #9E3328;
+}
+
+.secondary-button {
+  background: #FAF7F0;
+  color: #26231F;
+  border: 1rpx solid #C9BEA9;
+}
+
+.primary-button::after,
+.secondary-button::after {
+  border: none;
+}
+
+.button-pressed {
+  opacity: 0.78;
+}
+
+.empty-state {
+  padding: 96rpx 32rpx;
+  text-align: center;
+  color: #8A8175;
+  font-size: 26rpx;
+}

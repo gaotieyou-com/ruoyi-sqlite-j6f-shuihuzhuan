@@ -1,0 +1,258 @@
+.quiz-page {
+  min-height: 100vh;
+  padding: 26rpx 24rpx 60rpx;
+}
+
+.progress-card {
+  padding: 20rpx 24rpx;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #575047;
+  font-size: 25rpx;
+}
+
+.progress-score {
+  color: #9E3328;
+}
+
+.progress-track {
+  height: 6rpx;
+  margin-top: 16rpx;
+  background: #E2D9C9;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #9E3328;
+  transition: width 0.25s ease;
+}
+
+.question-card {
+  margin-top: 34rpx;
+  padding: 28rpx 26rpx 30rpx;
+  border-top: 2rpx solid #26231F;
+  border-bottom: 1rpx solid #D8CEBE;
+}
+
+.question-kicker {
+  display: block;
+  color: #9E3328;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}
+
+.question-text {
+  display: block;
+  margin-top: 12rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.option-list {
+  margin-top: 24rpx;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 22rpx 24rpx;
+  background: #FAF7F0;
+  border: 1rpx solid #D8CEBE;
+  border-radius: 6rpx;
+}
+
+.option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 22rpx;
+  border: 1rpx solid #BFB4A2;
+  color: #575047;
+  font-family: Georgia, serif;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.option-text {
+  flex: 1;
+  color: #26231F;
+  font-size: 29rpx;
+}
+
+.option-status {
+  margin-left: 16rpx;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.option-item.correct {
+  background: #EDF2EC;
+  border-color: #4E7759;
+}
+
+.option-item.correct .option-letter,
+.option-item.correct .option-status {
+  background: #4E7759;
+  border-color: #4E7759;
+  color: #FAF7F0;
+}
+
+.option-item.wrong {
+  background: #F6E9E5;
+  border-color: #9E3328;
+}
+
+.option-item.wrong .option-letter,
+.option-item.wrong .option-status {
+  background: #9E3328;
+  border-color: #9E3328;
+  color: #FAF7F0;
+}
+
+.explanation-card {
+  margin-top: 26rpx;
+  padding: 24rpx;
+  border-left: 6rpx solid #9E3328;
+}
+
+.explanation-header {
+  display: flex;
+  align-items: center;
+}
+
+.explanation-badge {
+  padding: 3rpx 12rpx;
+  font-size: 22rpx;
+}
+
+.explanation-badge.correct {
+  background: #4E7759;
+  color: #FAF7F0;
+}
+
+.explanation-badge.wrong {
+  background: #9E3328;
+  color: #FAF7F0;
+}
+
+.explanation-label {
+  margin-left: 12rpx;
+  color: #7A7267;
+  font-size: 23rpx;
+}
+
+.explanation-text {
+  display: block;
+  margin-top: 14rpx;
+  color: #3B3630;
+  font-size: 26rpx;
+  line-height: 1.85;
+}
+
+.next-button {
+  margin-top: 24rpx;
+}
+
+.result-sheet {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 44rpx;
+  padding: 56rpx 36rpx 44rpx;
+  background: #FAF7F0;
+  border: 1rpx solid #CFC4B0;
+  border-top: 8rpx solid #9E3328;
+  text-align: center;
+}
+
+.result-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 108rpx;
+  height: 108rpx;
+  background: #9E3328;
+  color: #FAF7F0;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 62rpx;
+  font-weight: 700;
+  border-radius: 4rpx;
+}
+
+.result-kicker {
+  margin-top: 26rpx;
+  color: #8A8175;
+  font-size: 23rpx;
+  letter-spacing: 4rpx;
+}
+
+.result-score-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 16rpx;
+}
+
+.result-score {
+  color: #26231F;
+  font-family: Georgia, serif;
+  font-size: 108rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.result-total {
+  margin-left: 12rpx;
+  color: #8A8175;
+  font-family: Georgia, serif;
+  font-size: 42rpx;
+}
+
+.result-level {
+  margin-top: 24rpx;
+  color: #9E3328;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 38rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.result-desc {
+  margin-top: 14rpx;
+  color: #575047;
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+
+.result-actions {
+  display: flex;
+  width: 100%;
+  margin-top: 40rpx;
+}
+
+.result-button {
+  flex: 1;
+}
+
+.result-button + .result-button {
+  margin-left: 18rpx;
+}
+
+.option-pressed {
+  background: #EFE8DB;
+}
+
+.button-pressed {
+  opacity: 0.8;
+}

@@ -1,0 +1,232 @@
+.list-page {
+  min-height: 100vh;
+  padding-bottom: 56rpx;
+}
+
+.list-masthead {
+  padding: 34rpx 24rpx 26rpx;
+  border-bottom: 1rpx solid #D8CEBE;
+}
+
+.list-kicker {
+  display: block;
+  color: #9E3328;
+  font-size: 22rpx;
+  letter-spacing: 3rpx;
+}
+
+.list-title {
+  display: block;
+  margin-top: 6rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  font-size: 46rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.list-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.list-count {
+  color: #7A7267;
+  font-size: 24rpx;
+}
+
+.sort-switch {
+  display: flex;
+  overflow: hidden;
+  border: 1rpx solid #CFC4B0;
+  border-radius: 4rpx;
+}
+
+.sort-option {
+  padding: 6rpx 20rpx;
+  color: #7A7267;
+  font-size: 23rpx;
+}
+
+.sort-option.active {
+  background: #2E2A25;
+  color: #FAF7F0;
+}
+
+.roster-list {
+  margin: 22rpx 24rpx 0;
+  overflow: hidden;
+}
+
+.roster-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #E5DDD0;
+}
+
+.roster-row:last-child {
+  border-bottom: none;
+}
+
+.roster-seat-col {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 50rpx;
+  margin-right: 16rpx;
+}
+
+.roster-seat-number {
+  color: #9E3328;
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.roster-seat-caption {
+  margin-top: 2rpx;
+  color: #8A8175;
+  font-size: 19rpx;
+}
+
+.roster-avatar {
+  flex-shrink: 0;
+  width: 96rpx;
+  height: 110rpx;
+  margin-right: 20rpx;
+  background: #EAE3D5;
+  border: 1rpx solid #D8CEBE;
+}
+
+.roster-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.roster-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.roster-name {
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.roster-nickname {
+  margin-left: 10rpx;
+  color: #575047;
+  font-size: 24rpx;
+}
+
+.roster-star {
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #8A8175;
+  font-size: 21rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roster-power {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-width: 72rpx;
+  margin-left: 12rpx;
+  padding: 8rpx 10rpx;
+  border: 1rpx solid #D8CEBE;
+  background: #F3EEE4;
+}
+
+.power-number {
+  color: #26231F;
+  font-family: Georgia, serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.power-label {
+  margin-top: 2rpx;
+  color: #8A8175;
+  font-size: 18rpx;
+}
+
+.row-pressed {
+  background: #EFE8DB;
+}
+
+.status-card {
+  margin: 28rpx 24rpx 0;
+  padding: 56rpx 24rpx;
+  color: #7A7267;
+  font-size: 25rpx;
+  text-align: center;
+}
+
+.error-text {
+  display: block;
+  color: #9E3328;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.retry-btn {
+  display: inline-block;
+  margin-top: 24rpx;
+  padding: 12rpx 36rpx;
+  background: #9E3328;
+  border-radius: 4rpx;
+  color: #FAF7F0;
+  font-size: 24rpx;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24rpx 24rpx 0;
+  padding: 18rpx 16rpx;
+}
+
+.page-btn {
+  padding: 10rpx 18rpx;
+  color: #9E3328;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+.page-btn.disabled {
+  color: #B7AEA0;
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+}
+
+.page-number {
+  min-width: 52rpx;
+  padding: 10rpx 8rpx;
+  border-radius: 4rpx;
+  color: #575047;
+  font-family: Georgia, serif;
+  font-size: 25rpx;
+  text-align: center;
+}
+
+.page-number.active {
+  background: #9E3328;
+  color: #FAF7F0;
+  font-weight: 700;
+}

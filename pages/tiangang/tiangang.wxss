@@ -1,0 +1,239 @@
+.star-page {
+  min-height: 100vh;
+  padding-bottom: 56rpx;
+}
+
+.star-header {
+  display: flex;
+  align-items: center;
+  padding: 38rpx 26rpx 30rpx;
+  border-bottom: 1rpx solid #D8CEBE;
+}
+
+.star-header-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68rpx;
+  height: 96rpx;
+  margin-right: 24rpx;
+  background: #9E3328;
+  color: #FAF7F0;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  border-radius: 4rpx;
+}
+
+.star-header-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.star-kicker {
+  color: #8A8175;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.star-title {
+  margin-top: 4rpx;
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.star-desc {
+  margin-top: 4rpx;
+  color: #7A7267;
+  font-size: 23rpx;
+}
+
+.star-total {
+  color: rgba(158, 51, 40, 0.16);
+  font-family: Georgia, serif;
+  font-size: 80rpx;
+  font-weight: 700;
+}
+
+.roster-table {
+  margin: 24rpx 24rpx 0;
+  overflow: hidden;
+}
+
+.roster-table-head {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background: #EAE2D4;
+  color: #7A7267;
+  font-size: 21rpx;
+  border-bottom: 1rpx solid #D8CEBE;
+}
+
+.roster-table-head text:first-child {
+  width: 58rpx;
+}
+
+.roster-table-head text:nth-child(2) {
+  width: 90rpx;
+  margin-right: 18rpx;
+}
+
+.head-person {
+  flex: 1;
+}
+
+.roster-table-head text:last-child {
+  width: 86rpx;
+  text-align: right;
+}
+
+.roster-table-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 20rpx;
+  border-bottom: 1rpx solid #EAE3D5;
+}
+
+.roster-table-row:last-child {
+  border-bottom: none;
+}
+
+.cell-seat {
+  width: 58rpx;
+}
+
+.cell-seat-num {
+  color: #9E3328;
+  font-family: Georgia, serif;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.cell-avatar {
+  flex-shrink: 0;
+  width: 90rpx;
+  height: 102rpx;
+  margin-right: 18rpx;
+  background: #EAE3D5;
+  border: 1rpx solid #D8CEBE;
+}
+
+.cell-person {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.person-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.person-name {
+  color: #26231F;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 31rpx;
+  font-weight: 700;
+}
+
+.person-nickname {
+  margin-left: 8rpx;
+  color: #575047;
+  font-size: 23rpx;
+}
+
+.person-star {
+  margin-top: 4rpx;
+  color: #8A8175;
+  font-size: 21rpx;
+}
+
+.cell-role {
+  width: 86rpx;
+  color: #575047;
+  font-size: 23rpx;
+  text-align: right;
+}
+
+.row-pressed {
+  background: #EFE8DB;
+}
+
+.status-card {
+  margin: 28rpx 24rpx 0;
+  padding: 56rpx 24rpx;
+  color: #7A7267;
+  font-size: 25rpx;
+  text-align: center;
+}
+
+.error-text {
+  display: block;
+  color: #9E3328;
+  font-size: 24rpx;
+}
+
+.retry-btn {
+  display: inline-block;
+  margin-top: 24rpx;
+  padding: 12rpx 36rpx;
+  background: #9E3328;
+  border-radius: 4rpx;
+  color: #FAF7F0;
+  font-size: 24rpx;
+}
+
+.page-summary {
+  margin-top: 22rpx;
+  color: #8A8175;
+  font-size: 23rpx;
+  text-align: center;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16rpx 24rpx 0;
+  padding: 18rpx 16rpx;
+}
+
+.page-btn {
+  padding: 10rpx 18rpx;
+  color: #9E3328;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+.page-btn.disabled {
+  color: #B7AEA0;
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+}
+
+.page-number {
+  min-width: 52rpx;
+  padding: 10rpx 8rpx;
+  border-radius: 4rpx;
+  color: #575047;
+  font-family: Georgia, serif;
+  font-size: 25rpx;
+  text-align: center;
+}
+
+.page-number.active {
+  background: #9E3328;
+  color: #FAF7F0;
+  font-weight: 700;
+}
